@@ -1,5 +1,9 @@
-package com.schwedlermobile.MagicFridgeAI.food;
+package com.schwedlermobile.MagicFridgeAI.service;
 
+import com.schwedlermobile.MagicFridgeAI.dto.FoodDTO;
+import com.schwedlermobile.MagicFridgeAI.model.FoodEntity;
+import com.schwedlermobile.MagicFridgeAI.mapper.FoodMapper;
+import com.schwedlermobile.MagicFridgeAI.repository.FoodRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

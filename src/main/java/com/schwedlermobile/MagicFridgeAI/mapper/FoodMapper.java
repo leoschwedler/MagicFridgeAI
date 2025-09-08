@@ -1,5 +1,7 @@
-package com.schwedlermobile.MagicFridgeAI.food;
+package com.schwedlermobile.MagicFridgeAI.mapper;
 
+import com.schwedlermobile.MagicFridgeAI.dto.FoodDTO;
+import com.schwedlermobile.MagicFridgeAI.model.FoodEntity;
 import org.springframework.stereotype.Component;
 
 @Component

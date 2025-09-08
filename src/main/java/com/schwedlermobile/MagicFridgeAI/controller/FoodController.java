@@ -1,5 +1,7 @@
-package com.schwedlermobile.MagicFridgeAI.food;
+package com.schwedlermobile.MagicFridgeAI.controller;
 
+import com.schwedlermobile.MagicFridgeAI.dto.FoodDTO;
+import com.schwedlermobile.MagicFridgeAI.service.FoodService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -11,22 +13,21 @@ import java.util.List;
 public class FoodController {
 
     private final FoodService service;
-    private final FoodMapper foodMapper;
 
-    public FoodController(FoodService service, FoodMapper foodMapper) {
+
+    public FoodController(FoodService service) {
         this.service = service;
-        this.foodMapper = foodMapper;
     }
 
     //CREATRE
-    @PostMapping(name = "/create")
+    @PostMapping("/create")
     public ResponseEntity<?> createFood(@RequestBody FoodDTO foodDTO){
       FoodDTO food = service.createFood(foodDTO);
-      return ResponseEntity.status(HttpStatus.CREATED).body("Comida cadastrada com sucesso" + food.getName());
+      return ResponseEntity.status(HttpStatus.CREATED).body("Comida cadastrada com sucesso " + food.getName());
     }
 
     //READ
-    @GetMapping("/showFoodById{id}")
+    @GetMapping("/showFoodById/{id}")
     public ResponseEntity<?> showFoodById(@PathVariable Long id){
         FoodDTO food = service.showFoodById(id);
         if (food != null){
